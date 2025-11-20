@@ -44,16 +44,15 @@ $ python3 main.py -f examplePinkPanther
 #°Operators should be input as follow "Opi(f)", Op designates the modal operator, i the agent, f the formula.
 
 
-#Language:
-#formula
-#    : LOWER_NAME              # atom
-#    | formula OP_AND formula  # conjunction
-#    | formula OP_OR formula   # disjunction
-#    | '(' formula ')'         # parens
-#    | '-(' formula ')'        # negation
-#    | '¬(' formula ')'        # negation
-#    | '!(' formula ')'        # negation
-#    | 'Op(' formula ')'       # modal_operator
-#    | 'Box(' formula ')'      # modal_operator
-#    | 'B(' formula ')'        # modal_operator
-#    ;
+# Language: formula
+    : LOWER_NAME              # atom
+    | formula OP_AND formula  # conjunction
+    | formula OP_OR formula   # disjunction
+    | '(' formula ')'         # parens
+    | '-(' formula ')'        # negation
+    | '¬(' formula ')'        # negation
+    | '!(' formula ')'        # negation
+    | 'Op(' formula ')'       # modal_operator
+    | 'Box(' formula ')'      # modal_operator
+    | 'B(' formula ')'        # modal_operator
+    ;
