@@ -18,11 +18,9 @@ Add -s True in addition to -v True to see both the information about the states,
 
 # Commands
 
-$ tar -xvf search_PierrickLorang.tar.gz
+tar -xvf search_PierrickLorang.tar.gz
 
-#---------------------------------------------------------Search-------------------------------------------------------------------------
-#-------------------1st Run-------------Run with display--------------------To check product computation----------------------------------
-
+Search
 
 $ cd /src
 $ python3 main.py -f exampleBirthdayPresent -v True
