@@ -1,0 +1,7 @@
+Formula
+(p & q) & (r & s)
+-(p|c)
+-((p&q)|(r|s))
+-((p&q)&(r|s))
+(a|b)&(-(p)|r)
+Opi(-(a&b))

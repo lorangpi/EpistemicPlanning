@@ -1,0 +1,37 @@
+Search
+# propositions:
+# At(Father, Home) = h
+# At(Present, PostOffice1) = Ppo1
+# At(Present, PostOffice2) = Ppo2
+# At(Father, PO1) = Fpo1
+# At(Father, PO2) = Fpo2
+# Has(Father, Present) = s
+# Wrapped(Present) = w
+#
+# actions:
+# Go(Father, Home, PO1) = GoFatherHomePO1
+# Go(Father, Home, PO2) = GoFatherHomePO2
+# Go(Father, PO2, Home) = GoFatherPO2Home
+# Go(Father, PO1, Home) = GoFatherPO1Home
+# Go(Father, PO2, PO1) = GoFatherPO2PO1
+# Go(Father, PO1, PO2) = GoFatherPO1PO2
+# TryPickUp(Father, Present, PO1) = TryPickUpPresentPO1
+# TryPickUp(Father, Present, PO2) = TryPickUpPresentPO2
+# TryPickUpfail(Father, Present, PO1) = TryPickUpPresentPO1fails
+# TryPickUpfail(Father, Present, PO2) = TryPickUpPresentPO2fails
+# Wrap(Father, Present) = WrapPresent
+#
+{"M":["W","Rmf","L"], "Wd":["PresentPO2"], "W":["PresentPO2","PresentPO1"], "Rmf":[["PresentPO2","PresentPO2"],["PresentPO1","PresentPO1"],["PresentPO2","PresentPO1"],["PresentPO1","PresentPO2"]], "L":[["PresentPO2",["h","Ppo2"]],["PresentPO1",["h","Ppo1"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherHomePO1"], "E":["GoFatherHomePO1"], "Ref":[["GoFatherHomePO1","GoFatherHomePO1"]], "pre":[["GoFatherHomePO1",["h"]]], "post":[["GoFatherHomePO1",["Fpo1", "¬h"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherHomePO2"], "E":["GoFatherHomePO2"], "Ref":[["GoFatherHomePO2","GoFatherHomePO2"]], "pre":[["GoFatherHomePO2",["h"]]], "post":[["GoFatherHomePO2",["Fpo2", "¬h"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherPO2Home"], "E":["GoFatherPO2Home"], "Ref":[["GoFatherPO2Home","GoFatherPO2Home"]], "pre":[["GoFatherPO2Home",["Fpo2"]]], "post":[["GoFatherPO2Home",["h", "¬Fpo2"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherPO1Home"], "E":["GoFatherPO1Home"], "Ref":[["GoFatherPO1Home","GoFatherPO1Home"]], "pre":[["GoFatherPO1Home",["Fpo1"]]], "post":[["GoFatherPO1Home",["h", "¬Fpo1"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherPO2PO1"], "E":["GoFatherPO2PO1"], "Ref":[["GoFatherPO2PO1","GoFatherPO2PO1"]], "pre":[["GoFatherPO2PO1",["Fpo2"]]], "post":[["GoFatherPO2PO1",["Fpo1", "¬Fpo2"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["GoFatherPO1PO2"], "E":["GoFatherPO1PO2"], "Ref":[["GoFatherPO1PO2","GoFatherPO1PO2"]], "pre":[["GoFatherPO1PO2",["Fpo1"]]], "post":[["GoFatherPO1PO2",["Fpo2", "¬Fpo1"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["TryPickUpPresentPO1","TryPickUpPresentPO1fails"], "E":["TryPickUpPresentPO1","TryPickUpPresentPO1fails"], "Ref":[["TryPickUpPresentPO1","TryPickUpPresentPO1"],["TryPickUpPresentPO1fails","TryPickUpPresentPO1fails"]], "pre":[["TryPickUpPresentPO1",["Fpo1","Ppo1","¬s"]],["TryPickUpPresentPO1fails",["Fpo1","¬s"]]], "post":[["TryPickUpPresentPO1",["s","s1","¬Ppo1"]],["TryPickUpPresentPO1fails",["s1"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["TryPickUpPresentPO2","TryPickUpPresentPO2fails"], "E":["TryPickUpPresentPO2","TryPickUpPresentPO2fails"], "Ref":[["TryPickUpPresentPO2","TryPickUpPresentPO2"],["TryPickUpPresentPO2fails","TryPickUpPresentPO2fails"]], "pre":[["TryPickUpPresentPO2",["Fpo2","Ppo2","¬s"]],["TryPickUpPresentPO2fails",["Fpo2","¬s"]]], "post":[["TryPickUpPresentPO2",["s","s2","¬Ppo2"]],["TryPickUpPresentPO2fails",["s2"]]]}
+{"Eps":["E","Ref","pre","post"], "Ed":["WrapPresent"], "E":["WrapPresent"], "Ref":[["WrapPresent","WrapPresent"]], "pre":[["WrapPresent",["s","s1","s2","¬w"]]], "post":[["WrapPresent",["w"]]]}
+h&s&w
+#Opf(h&s&w)
+# Last is the goal: if h & w then s (if the Father is home and the present is wrapped then father has present at home wrapped)
+# I expressed it as a knowledge as it is a stronger assumption then simple literal propositions

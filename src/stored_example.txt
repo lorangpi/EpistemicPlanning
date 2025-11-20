@@ -1,0 +1,5 @@
+Truth of formula Opc(p) is: False
+Truth of formula Opc(Opa(¬(p)|¬(q))) is: True
+Truth of formula Opb((p|q)) is: False
+Truth of formula ¬(Opa(¬(p))) is: False
+Truth of formula Opa(Opb(Opc(q)|Opc(¬(q)))) is: True
